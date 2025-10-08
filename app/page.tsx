@@ -1,103 +1,182 @@
-import Image from "next/image";
+"use client";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 
-export default function Home() {
+/* ============================================================
+   🕶️ BLACKOUT VAULTS - ELITE FRONTEND PAGE
+   ============================================================ */
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen bg-black text-gray-100 flex flex-col items-center justify-center relative overflow-hidden">
+      {/* Floating Background */}
+      <AnimatedParticles />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* === Hero Section === */}
+      <section className="relative z-10 text-center px-6">
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6"
+        >
+          Blackout Vaults
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 1 }}
+          className="max-w-2xl mx-auto text-lg md:text-xl text-gray-400"
+        >
+          Your privacy. <span className="text-yellow-400">Professionally handled.</span>
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 1 }}
+          className="mt-10 flex flex-col md:flex-row items-center justify-center gap-5"
+        >
+          <Link href="/scan">
+            <button className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-8 py-3 rounded-full text-lg shadow-lg transition">
+              Free Privacy Scan
+            </button>
+          </Link>
+          <Link href="/pricing">
+            <button className="border border-gray-500 hover:border-yellow-400 text-gray-300 px-8 py-3 rounded-full text-lg transition">
+              View Plans
+            </button>
+          </Link>
+        </motion.div>
+      </section>
+
+      {/* === Features === */}
+      <section className="relative z-10 mt-32 px-8 max-w-5xl w-full">
+        <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Why Choose Blackout Vaults?</h2>
+        <div className="grid md:grid-cols-3 gap-10">
+          {features.map((f, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.2 }}
+              className="p-6 rounded-2xl bg-gradient-to-b from-gray-900/70 to-gray-800/30 border border-gray-700/30 hover:border-yellow-400/40 shadow-xl"
+            >
+              <div className="text-yellow-400 text-3xl mb-3">{f.icon}</div>
+              <h3 className="text-xl font-semibold mb-2 text-white">{f.title}</h3>
+              <p className="text-gray-400 text-sm">{f.desc}</p>
+            </motion.div>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      </section>
+
+      {/* === CTA === */}
+      <section className="relative z-10 mt-32 text-center">
+        <motion.h2
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+          className="text-3xl md:text-5xl font-bold mb-6"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+          Protect Your Digital Life Today
+        </motion.h2>
+        <p className="max-w-xl mx-auto text-gray-400 mb-10">
+          Sign up now and take control of your personal data — before it’s too late.
+        </p>
+        <Link href="/scan">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-10 py-4 rounded-full text-lg shadow-lg"
+          >
+            Start My Scan →
+          </motion.button>
+        </Link>
+      </section>
+
+      {/* === Footer === */}
+      <footer className="relative z-10 mt-40 pb-10 text-center text-sm text-gray-500">
+        <p>© {new Date().getFullYear()} Blackout Vaults. All Rights Reserved.</p>
+        <p className="text-xs mt-2">Powered by HK Global Holdings Inc.</p>
       </footer>
+    </main>
+  );
+}
+
+/* ============================================================
+   ⚡ ANIMATED PARTICLES (SAFE FOR SSR)
+   ============================================================ */
+function AnimatedParticles() {
+  const [dots, setDots] = useState<
+    { id: number; x: number; y: number; scale: number }[]
+  >([]);
+
+  useEffect(() => {
+    const d = Array.from({ length: 60 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 1000 - 500,
+      y: Math.random() * 700 - 350,
+      scale: Math.random() * 0.5 + 0.5,
+    }));
+    setDots(d);
+  }, []);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden opacity-20 pointer-events-none">
+      {dots.map((dot) => (
+        <motion.div
+          key={dot.id}
+          className="absolute w-[6px] h-[6px] rounded-full bg-yellow-400/70 blur-[3px]"
+          initial={{ x: dot.x, y: dot.y, scale: dot.scale }}
+          animate={{
+            y: [dot.y, dot.y - 60],
+            opacity: [0.3, 0.9, 0.3],
+          }}
+          transition={{
+            duration: 3 + Math.random() * 3,
+            repeat: Infinity,
+            repeatType: "reverse",
+          }}
+        />
+      ))}
     </div>
   );
 }
+
+/* ============================================================
+   💡 FEATURES CONTENT
+   ============================================================ */
+const features = [
+  {
+    icon: "🔒",
+    title: "Real-Time Privacy Monitoring",
+    desc: "Constantly scans data leaks and breach lists to find your information exposure.",
+  },
+  {
+    icon: "🧠",
+    title: "AI-Driven Reputation Engine",
+    desc: "Smart algorithms analyze and clean up your digital footprint across the internet.",
+  },
+  {
+    icon: "📊",
+    title: "Comprehensive Privacy Reports",
+    desc: "Detailed insights delivered straight to your inbox or WhatsApp — automatically.",
+  },
+  {
+    icon: "💬",
+    title: "WhatsApp Alerts",
+    desc: "Instant breach alerts and follow-ups sent securely to your verified number.",
+  },
+  {
+    icon: "🌍",
+    title: "Global Coverage",
+    desc: "Your data protection isn’t limited by borders — we monitor globally recognized sources.",
+  },
+  {
+    icon: "⚙️",
+    title: "Fully Automated Backend",
+    desc: "Powered by FastAPI + Firebase + Stripe + Twilio — secure, scalable, and fast.",
+  },
+];
